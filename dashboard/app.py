@@ -1,1 +1,16 @@
-import streamlit as st\nimport pandas as pd\nfrom datetime import datetime\n\nst.set_page_config(page_title=\"QUANT Command Center\", layout=\"wide\")\n\nst.title(\"QUANT Command Center\")\nst.caption(f\"Phase 6 Scaffolding \u2022 {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}\")\n\nst.metric(\"Phase\", \"6\")\nst.success(\"Order book scaffolding added.\")\nst.warning(\"True Level II requires paid data. Currently top-of-book only.\")\n\nst.subheader(\"Phase 6 Status\")\nst.write(\"- Top-of-book quotes supported\")\nst.write(\"- Spread, midprice, imbalance available\")\nst.write(\"- Full depth deferred until paid source\")\n\nst.line_chart(pd.DataFrame({\"progress\": range(14)}))\n\nst.sidebar.write(\"Project QUANT\")\nst.sidebar.write(\"No fabricated data.\")\n
+import streamlit as st
+import pandas as pd
+from datetime import datetime
+
+st.set_page_config(page_title="QUANT Command Center", layout="wide")
+
+st.title("QUANT Command Center")
+st.caption(f"Updated {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}")
+
+st.success("Dashboard is running.")
+st.metric("Phase", "6")
+st.info("Phase 6 scaffolding in progress. Level II deferred.")
+
+st.line_chart(pd.DataFrame({"progress": list(range(10))}))
+
+st.sidebar.write("Project QUANT")
