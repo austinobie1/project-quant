@@ -13,21 +13,20 @@ c2.metric("Status", "Operational")
 c3.metric("Data", "SPY / QQQ / AAPL")
 c4.metric("Vault", "Primary")
 
-tab1, tab2 = st.tabs(["Overview", "PIT Regime Test"])
+tab1, tab2 = st.tabs(["Overview", "Baselines"])
 
 with tab1:
-    st.success("Point-in-time regime classifier tested.")
-    st.info("Conditional strategy underperformed static Buy & Hold. Finding retained.")
+    st.success("Phase 3 continues: baselines expanded.")
+    st.info("Relative strength baseline added. No strategies promoted.")
 
 with tab2:
-    st.subheader("Point-in-Time Regime Conditional — SPY")
-    st.caption("Regime uses data only through t-1. Mean Reversion in high-vol, Buy & Hold in low-vol.")
-    st.dataframe(pd.DataFrame([
-        {"Strategy": "Conditional (PIT)", "Return": "25.57%", "Sharpe": 0.66, "Max DD": "-15.40%", "Trades": 56},
-        {"Strategy": "Buy & Hold", "Return": "54.85%", "Sharpe": 1.01, "Max DD": "-18.76%", "Trades": 1},
-        {"Strategy": "Mean Reversion", "Return": "17.99%", "Sharpe": 0.61, "Max DD": "-10.31%", "Trades": 44},
-    ]), use_container_width=True)
-    st.warning("Conditional selection did not improve on Buy & Hold. Negative finding documented in vault.")
+    st.subheader("Current Baselines")
+    st.write("- Buy & Hold")
+    st.write("- SMA 50/200")
+    st.write("- Mean Reversion 20d")
+    st.write("- Relative Strength (20d return > 0)")
+    st.write("- Point-in-time regime conditional")
+    st.warning("All findings retained. SMA and simple momentum have underperformed out-of-sample.")
 
 st.sidebar.title("QUANT")
 st.sidebar.write("Evidence-driven research laboratory")
