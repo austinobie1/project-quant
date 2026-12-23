@@ -1,1 +1,1 @@
-streamlit>=1.28.0\nplotly>=5.18.0\npandas>=2.0.0\nnumpy>=1.24.0\npyyaml>=6.0\n
+streamlit\npandas\n
