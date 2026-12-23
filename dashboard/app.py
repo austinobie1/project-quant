@@ -1,80 +1,52 @@
-"""QUANT Command Center Dashboard
-Deployable Streamlit app for Project QUANT
-"""
+"""QUANT Command Center — Streamlit Cloud compatible"""
 import streamlit as st
 import pandas as pd
 from datetime import datetime
 
 st.set_page_config(
     page_title="QUANT Command Center",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #0e1117;
-        color: #fafafa;
-    }
-    h1, h2, h3 {
-        color: #00d4ff;
-    }
+.stApp { background-color: #0e1117; color: #fafafa; }
+h1, h2, h3 { color: #00d4ff; }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("📊 QUANT - Trading Intelligence Command Center")
-st.caption(f"Phase 3 In Progress • Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}")
+st.title("QUANT Command Center")
+st.caption(f"Phase 3 In Progress | {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}")
 
-col1, col2, col3, col4 = st.columns(4)
-with col1:
-    st.metric("Current Phase", "3", "Backtesting")
-with col2:
-    st.metric("System Status", "Operational", "Ready")
-with col3:
-    st.metric("Vault Notes", "Updated", "Active")
-with col4:
-    st.metric("Data Provider", "yfinance", "Operational")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Phase", "3 - Backtesting")
+c2.metric("Status", "Operational")
+c3.metric("Data", "SPY / QQQ / AAPL")
+c4.metric("Vault", "Primary")
 
-st.divider()
-
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["Command Center", "Research", "Strategies", "System", "Data"])
+tab1, tab2, tab3 = st.tabs(["Overview", "Data Monitor", "Strategy Lab"])
 
 with tab1:
-    st.subheader("System Overview")
-    st.info("Phase 2 complete. Phase 3 backtesting laboratory in progress.")
-    dates = pd.date_range("2026-01-01", periods=20)
-    equity = 10000 + pd.Series(range(20)) * 50
-    st.line_chart(pd.DataFrame({"Equity": equity}, index=dates), use_container_width=True)
+    st.success("Phase 2 data layer and Phase 3 backtesting are operational.")
+    st.info("Baseline results are in the Strategy Lab tab.")
 
 with tab2:
-    st.subheader("Research Queue")
-    st.write("Recent experiments documented in vault.")
-    st.write("EXP-SMA-002: SMA 50/200 on SPY returned ~1.2% vs B&H ~48% (underperformed)")
+    st.subheader("Data Monitor")
+    st.dataframe(pd.DataFrame([
+        {"Symbol": "SPY", "Rows": 747, "Quality": "passed"},
+        {"Symbol": "QQQ", "Rows": 747, "Quality": "passed"},
+        {"Symbol": "AAPL", "Rows": 747, "Quality": "passed"},
+    ]), use_container_width=True)
 
 with tab3:
-    st.subheader("Strategy Leaderboard")
-    st.info("Baselines under evaluation. No strategies promoted.")
+    st.subheader("Baseline Comparison - SPY")
+    st.dataframe(pd.DataFrame([
+        {"Strategy": "Buy & Hold", "Total Return": "60.27%", "Sharpe": 1.06, "Max DD": "-18.76%", "Trades": 1},
+        {"Strategy": "SMA 50/200", "Total Return": "9.73%", "Sharpe": 0.29, "Max DD": "-18.76%", "Trades": 3},
+        {"Strategy": "Mean Reversion 20d/2%", "Total Return": "17.99%", "Sharpe": 0.60, "Max DD": "-10.31%", "Trades": 44},
+    ]), use_container_width=True)
+    st.warning("SMA underperformed buy-and-hold. Findings retained in vault.")
 
-with tab4:
-    st.subheader("System Information")
-    st.json({
-        "phase": 3,
-        "vault": "QUANT - Trading Intelligence Vault",
-        "data": "Yahoo Finance (yfinance)",
-        "backtesting": "SimpleBacktester operational"
-    })
-
-with tab5:
-    st.subheader("Data Monitoring")
-    st.success("Yahoo Finance provider operational")
-    st.metric("Last sample", "SPY", "2024-2026")
-    st.write("Quality checks passed on recent fetches.")
-    st.write("Negative findings from research cycle preserved.")
-
-st.sidebar.header("Project QUANT")
-st.sidebar.write("Autonomous Quantitative Research Laboratory")
-st.sidebar.divider()
-st.sidebar.write("**Status**: Phase 3 in progress")
-st.sidebar.write("**Knowledge**: Obsidian vault")
+st.sidebar.title("QUANT")
+st.sidebar.write("Evidence-driven research laboratory")
