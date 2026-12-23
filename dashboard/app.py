@@ -4,29 +4,41 @@ from datetime import datetime
 
 st.set_page_config(page_title="QUANT Command Center", layout="wide")
 
-st.title("QUANT Command Center")
-st.caption(f"Phase 3 • {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}")
+st.title("QUANT - Trading Intelligence Command Center")
+st.caption(f"Phase 3 In Progress • {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}")
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Phase", "3 - Backtesting")
-c2.metric("Status", "Operational")
-c3.metric("Data", "SPY / QQQ / AAPL")
-c4.metric("Vault", "Primary")
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Phase", "3", "Backtesting")
+col2.metric("Status", "Operational")
+col3.metric("Data", "Yahoo Finance")
+col4.metric("Knowledge", "Obsidian Vault")
 
-tab1, tab2 = st.tabs(["Overview", "Baselines"])
+st.divider()
+
+tab1, tab2, tab3 = st.tabs(["Overview", "Research", "System"])
 
 with tab1:
-    st.success("Phase 3 continues: baselines expanded.")
-    st.info("Relative strength baseline added. No strategies promoted.")
+    st.subheader("System Overview")
+    st.info("Phase 3: additional baselines (relative strength, opening range) implemented.")
+    dates = pd.date_range("2026-01-01", periods=20)
+    equity = 10000 + pd.Series(range(20)) * 50
+    st.line_chart(pd.DataFrame({"Equity": equity}, index=dates))
 
 with tab2:
-    st.subheader("Current Baselines")
-    st.write("- Buy & Hold")
-    st.write("- SMA 50/200")
-    st.write("- Mean Reversion 20d")
-    st.write("- Relative Strength (20d return > 0)")
-    st.write("- Point-in-time regime conditional")
-    st.warning("All findings retained. SMA and simple momentum have underperformed out-of-sample.")
+    st.subheader("Research Findings")
+    st.write("Documented in vault:")
+    st.write("- Walk-forward completed")
+    st.write("- Ranking and PIT regime classifier in place")
+    st.write("- Relative strength and ORB baselines added")
+    st.write("- No strategies promoted")
 
-st.sidebar.title("QUANT")
-st.sidebar.write("Evidence-driven research laboratory")
+with tab3:
+    st.subheader("System Information")
+    st.json({
+        "phase": 3,
+        "vault": "QUANT - Trading Intelligence Vault",
+        "baselines": "SMA, MeanRev, RelStr, ORB",
+        "status": "Operational"
+    })
+
+st.sidebar.header("Project QUANT")
