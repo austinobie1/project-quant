@@ -19,28 +19,26 @@ tab1, tab2, tab3 = st.tabs(["Overview", "Research", "System"])
 
 with tab1:
     st.subheader("System Overview")
-    st.info("Phase 3 backtesting laboratory in progress. Walk-forward validation added.")
+    st.info("Phase 3: walk-forward validation, ranking framework, and regime filters in progress.")
     dates = pd.date_range("2026-01-01", periods=20)
     equity = 10000 + pd.Series(range(20)) * 50
     st.line_chart(pd.DataFrame({"Equity": equity}, index=dates))
 
 with tab2:
     st.subheader("Research Findings")
-    st.write("Recent experiments (documented in vault):")
-    st.write("- SMA 50/200 underperformed buy-and-hold on full sample")
-    st.write("- Mean reversion 20d better risk-adjusted in sample")
-    st.write("- Walk-forward (252/63): SMA inactive in short windows; MR modest positive avg return")
-    st.write("All findings retained, including negative results.")
+    st.write("Documented in Obsidian vault:")
+    st.write("- Walk-forward on SPY completed (SMA inactive in short windows)")
+    st.write("- Ranking framework added")
+    st.write("- Volatility-filtered SMA strategy implemented")
+    st.write("Negative findings retained. No strategies promoted.")
 
 with tab3:
     st.subheader("System Information")
     st.json({
         "phase": 3,
         "vault": "QUANT - Trading Intelligence Vault",
-        "data_provider": "Yahoo Finance",
-        "backtesting": "SimpleBacktester + walk-forward",
+        "backtesting": "SimpleBacktester + walk-forward + ranking",
         "status": "Operational"
     })
 
 st.sidebar.header("Project QUANT")
-st.sidebar.write("Autonomous Quantitative Research Laboratory")
